@@ -1,0 +1,130 @@
+﻿<Window x:Class="Calc.ClaimDateTime"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Срок исковой давности"
+        Height="460" Width="900"
+        ResizeMode="NoResize">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- верхняя линия дат -->
+            <RowDefinition Height="Auto"/>
+            <!-- подписи к верхней линии -->
+            <RowDefinition Height="20"/>
+            <!-- отступ -->
+            <RowDefinition Height="Auto"/>
+            <!-- линия периода задолженности -->
+            <RowDefinition Height="Auto"/>
+            <!-- подписи периода -->
+            <RowDefinition Height="20"/>
+            <!-- отступ -->
+            <RowDefinition Height="Auto"/>
+            <!-- дата иска + кнопки -->
+            <RowDefinition Height="Auto"/>
+            <!-- подпись даты иска -->
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+            <!-- RichTextBox -->
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <!-- левая колонка -->
+            <ColumnDefinition Width="260"/>
+            <!-- середина -->
+            <ColumnDefinition Width="48*"/>
+            <ColumnDefinition Width="47*"/>
+            <!-- правая -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Верхняя линия: дата направления приказа, дата отмены, срок действия -->
+        <DatePicker x:Name="dateTimePicker1"
+            Grid.Row="0" Grid.Column="0"
+            Margin="10,5,10,5"
+            ToolTip="указать дату направления судебного приказа"/>
+        <DatePicker x:Name="dateTimePicker2"
+                    Grid.Row="0" Grid.Column="1"
+                    Margin="10,5,10,5"
+                    ToolTip="указать дату определения об отмене судебного приказа"/>
+
+
+        <!-- Подписи к верхней линии -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Margin="10,0,10,5"
+                   Text="Дата направления суд приказа"/>
+        <TextBlock Grid.Row="1" Grid.Column="1"
+                   Margin="10,0,10,5"
+                   Text="Дата отмены суд приказа"/>
+
+
+        <!-- Период задолженности -->
+        <DatePicker x:Name="dateTimePicker3"
+                    Grid.Row="3" Grid.Column="0"
+                    Margin="10,5,10,5"
+                    ToolTip="указать дату начала периода предъявленной к взысакнию задолженности"/>
+        <DatePicker x:Name="dateTimePicker4"
+                    Grid.Row="3" Grid.Column="1"
+                    Margin="10,5,10,5"
+                    ToolTip="указать дату конца периода предъявленной к взысканию задолженности"/>
+
+        <!-- Подписи к периоду задолженности -->
+        <TextBlock Grid.Row="4" Grid.Column="0"
+                   Margin="10,0,10,5"
+                   Text="Начало периода задолженности"/>
+        <TextBlock Grid.Row="4" Grid.Column="1"
+                   Margin="10,0,10,5"
+                   Text="Конец периода задолженности"/>
+
+        <!-- Дата иска -->
+        <DatePicker x:Name="dateTimePicker5"
+                    Grid.Row="6" Grid.Column="0"
+                    Margin="10,5,10,5"
+                    ToolTip="Дата направления искового заявления "/>
+
+        <!-- Кнопки Рассчитать и Сбросить -->
+        <StackPanel Grid.Row="6" Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Left"
+                    Margin="10,5,0,5" Grid.ColumnSpan="2">
+            <Button x:Name="button1"
+                    Width="166" Height="49"
+                    Margin="0,0,10,0"
+                    Content="Рассчитать"
+                    ToolTip="Произвести расчёт"
+                    Click="button1_Click"/>
+            <Button x:Name="button3"
+                    Width="166" Height="49"
+                    Content="Сбросить"
+                    ToolTip="Сбросить значения"
+                    Click="button3_Click"/>
+        </StackPanel>
+
+        <!-- Подпись даты иска -->
+        <TextBlock Grid.Row="7" Grid.Column="0"
+                   Margin="10,0,10,5"
+                   Text="Дата направления иска"/>
+
+        <!-- RichTextBox и кнопка Копировать -->
+        <Grid Grid.Row="9" Grid.ColumnSpan="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="180"/>
+            </Grid.ColumnDefinitions>
+
+            <RichTextBox x:Name="richTextBox1"
+                         Grid.Column="0"
+                         Margin="10,0,10,0"/>
+
+            <Button x:Name="button2"
+                    Grid.Column="1"
+                    Width="166" Height="49"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,10,10"
+                    Content="Копировать"
+                    ToolTip="Скопировать результат"
+                    Click="button2_Click"/>
+        </Grid>
+    </Grid>
+</Window>
+    
